@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Quizzes — German Learning Platform</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .quiz-wrap { max-width: 640px; margin: 0 auto; }
+  .quiz-card { background: var(--bg-primary); border: 0.5px solid var(--border-light); border-radius: var(--radius-lg); padding: 2rem; }
+  .quiz-progress { display: flex; align-items: center; gap: 10px; margin-bottom: 1.5rem; font-size: 12px; color: var(--text-tertiary); }
+  .quiz-bar-wrap { flex: 1; background: var(--bg-secondary); border-radius: 4px; height: 4px; overflow: hidden; }
+  .quiz-bar { height: 100%; border-radius: 4px; background: var(--purple-mid); transition: width 0.4s; }
+  .quiz-q { font-size: 18px; font-weight: 600; margin-bottom: 0.5rem; }
+  .quiz-hint { font-size: 13px; color: var(--text-tertiary); margin-bottom: 1.5rem; }
+  .quiz-hint-ar { font-size: 13px; color: var(--text-tertiary); direction: rtl; margin-bottom: 1.5rem; }
+  .options { display: flex; flex-direction: column; gap: 8px; }
+  .option {
+    padding: 12px 16px; border-radius: var(--radius-md);
+    border: 0.5px solid var(--border-mid);
+    background: var(--bg-primary); font-size: 14px;
+    cursor: pointer; transition: background 0.15s, border-color 0.15s;
+    text-align: left;
+  }
+  .option:hover   { background: var(--bg-secondary); border-color: var(--border-mid); }
+  .option.correct { background: var(--teal-light);  border-color: var(--teal-mid);  color: var(--teal-dark); }
+  .option.wrong   { background: var(--coral-light); border-color: var(--coral-mid); color: var(--coral-dark); }
+  .quiz-footer { display: flex; justify-content: space-between; align-items: center; margin-top: 1.5rem; }
+  .score-badge {
+    display: flex; gap: 12px; font-size: 12px;
+    color: var(--text-secondary);
+  }
+  .score-badge span { display: flex; align-items: center; gap: 4px; }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="../index.html" class="nav-brand"><span class="flag">🇩🇪</span> Deutsch Lernen</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="grammar.html">Grammar</a></li>
+    <li><a href="vocabulary.html">Vocabulary</a></li>
+    <li><a href="quizzes.html">Quizzes</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="sitemap.html">Sitemap</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Quizzes</h1>
+    <p>Answer quickly to earn bonus points. Hints available in English and Arabic.</p>
+  </div>
+
+  <div class="quiz-wrap">
+    <div class="quiz-card">
+      <div class="quiz-progress">
+        <span id="q-counter">1 / 5</span>
+        <div class="quiz-bar-wrap"><div class="quiz-bar" id="quiz-bar" style="width:20%"></div></div>
+        <span id="q-pts">0 pts</span>
+      </div>
+
+      <div id="quiz-body">
+        <div class="quiz-q" id="quiz-question">What is the correct article for "Buch" (book)?</div>
+        <div class="quiz-hint" id="quiz-hint">Hint: It's a neuter noun.</div>
+        <div class="quiz-hint-ar" id="quiz-hint-ar">تلميح: إنها اسم محايد</div>
+        <div class="options" id="options-wrap"></div>
+      </div>
+
+      <div class="quiz-footer">
+        <div class="score-badge">
+          <span>✅ <span id="correct-count">0</span> correct</span>
+          <span>❌ <span id="wrong-count">0</span> wrong</span>
+        </div>
+        <button class="btn" id="next-btn" style="display:none;" onclick="nextQ()">Next →</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>German Learning Platform &nbsp;·&nbsp; 2026</footer>
+<script src="../js/main.js"></script>
+<script>
+const questions = [
+  { q: 'What is the correct article for "Buch" (book)?', hint: 'Hint: It\'s a neuter noun.', hintAr: 'تلميح: إنها اسم محايد', opts: ['der Buch','die Buch','das Buch','ein Buch'], ans: 2 },
+  { q: 'Which is the dative form of "der Mann"?', hint: 'Hint: Dative adds -em to masculine nouns.', hintAr: 'تلميح: حالة الإسناد للمذكر تضيف -em', opts: ['den Mann','dem Mann','des Mannes','der Mann'], ans: 1 },
+  { q: 'Choose the correct modal verb: "Ich ___ Deutsch lernen."', hint: 'Hint: Use "want to".', hintAr: 'تلميح: استخدم "أريد أن"', opts: ['kann','muss','will','soll'], ans: 2 },
+  { q: 'Which sentence uses correct word order?', hint: 'Hint: Subject-Verb-Object in main clauses.', hintAr: 'تلميح: الفاعل-الفعل-المفعول به في الجمل الرئيسية', opts: ['Ich esse gern Brot.','Ich gern esse Brot.','Esse ich gern Brot.','Brot esse ich gern nicht.'], ans: 0 },
+  { q: 'What is the plural of "das Kind" (child)?', hint: 'Hint: Irregular plural — adds umlaut.', hintAr: 'تلميح: جمع شاذ يضيف علامة الأوملاوت', opts: ['die Kinds','die Kinden','die Kinder','die Kindes'], ans: 2 },
+];
+
+let current = 0, pts = 0, correct = 0, wrong = 0;
+
+function renderQ() {
+  const q = questions[current];
+  document.getElementById('quiz-question').textContent = q.q;
+  document.getElementById('quiz-hint').textContent = q.hint;
+  document.getElementById('quiz-hint-ar').textContent = q.hintAr;
+  document.getElementById('q-counter').textContent = (current+1) + ' / ' + questions.length;
+  document.getElementById('quiz-bar').style.width = ((current+1)/questions.length*100) + '%';
+
+  const wrap = document.getElementById('options-wrap');
+  wrap.innerHTML = '';
+  q.opts.forEach((o, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'option';
+    btn.textContent = o;
+    btn.onclick = () => pick(i, btn);
+    wrap.appendChild(btn);
+  });
+  document.getElementById('next-btn').style.display = 'none';
+}
+
+function pick(i, btn) {
+  const q = questions[current];
+  document.querySelectorAll('.option').forEach(b => b.onclick = null);
+  if (i === q.ans) {
+    btn.classList.add('correct');
+    pts += 10; correct++;
+  } else {
+    btn.classList.add('wrong');
+    document.querySelectorAll('.option')[q.ans].classList.add('correct');
+    wrong++;
+  }
+  document.getElementById('q-pts').textContent = pts + ' pts';
+  document.getElementById('correct-count').textContent = correct;
+  document.getElementById('wrong-count').textContent = wrong;
+  document.getElementById('next-btn').style.display = '';
+}
+
+function nextQ() {
+  current++;
+  if (current >= questions.length) {
+    document.getElementById('quiz-body').innerHTML =
+      '<div style="text-align:center;padding:2rem 0;">' +
+      '<div style="font-size:40px;margin-bottom:1rem;">🎉</div>' +
+      '<div style="font-size:20px;font-weight:600;margin-bottom:0.5rem;">Quiz complete!</div>' +
+      '<div style="font-size:14px;color:var(--text-secondary);">Score: ' + pts + ' pts &nbsp;·&nbsp; ' + correct + '/' + questions.length + ' correct</div>' +
+      '<a href="dashboard.html" class="btn btn-primary" style="margin-top:1.5rem;display:inline-flex;">View Dashboard →</a>' +
+      '</div>';
+    document.getElementById('next-btn').style.display = 'none';
+    return;
+  }
+  renderQ();
+}
+
+renderQ();
+</script>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vocabulary — German Learning Platform</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .cat-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .cat-tab {
+    padding: 6px 14px; font-size: 12px; font-weight: 500;
+    border-radius: 20px; border: 0.5px solid var(--border-mid);
+    background: var(--bg-primary); color: var(--text-secondary);
+    cursor: pointer; transition: background 0.15s, color 0.15s;
+  }
+  .cat-tab.active, .cat-tab:hover { background: var(--purple-light); color: var(--purple-dark); border-color: var(--purple-mid); }
+
+  .flashcard-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 10px; }
+  .flashcard {
+    background: var(--bg-primary); border: 0.5px solid var(--border-light);
+    border-radius: var(--radius-lg); padding: 1.25rem;
+    cursor: pointer; position: relative;
+    transition: transform 0.15s, border-color 0.15s;
+  }
+  .flashcard:hover { transform: translateY(-2px); border-color: var(--border-mid); }
+  .fc-de   { font-size: 20px; font-weight: 600; margin-bottom: 4px; }
+  .fc-en   { font-size: 13px; color: var(--text-secondary); }
+  .fc-ar   { font-size: 13px; color: var(--text-tertiary); direction: rtl; }
+  .fc-fav  {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 16px; background: none; border: none;
+    cursor: pointer; opacity: 0.4; transition: opacity 0.15s;
+  }
+  .fc-fav:hover, .fc-fav.active { opacity: 1; }
+  .fc-tag {
+    display: inline-block; font-size: 10px; padding: 2px 7px;
+    border-radius: 10px; margin-top: 8px;
+    background: var(--bg-secondary); color: var(--text-tertiary);
+  }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="../index.html" class="nav-brand"><span class="flag">🇩🇪</span> Deutsch Lernen</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="grammar.html">Grammar</a></li>
+    <li><a href="vocabulary.html">Vocabulary</a></li>
+    <li><a href="quizzes.html">Quizzes</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="sitemap.html">Sitemap</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Vocabulary</h1>
+    <p>Flashcards: English → German &amp; Arabic → German. Click a card to flip it.</p>
+  </div>
+
+  <div class="cat-tabs">
+    <div class="cat-tab active" onclick="filterCat('all',this)">All</div>
+    <div class="cat-tab" onclick="filterCat('daily',this)">Daily Life</div>
+    <div class="cat-tab" onclick="filterCat('work',this)">Work</div>
+    <div class="cat-tab" onclick="filterCat('travel',this)">Travel</div>
+    <div class="cat-tab" onclick="filterCat('food',this)">Food</div>
+    <div class="cat-tab" onclick="filterCat('tech',this)">Technology</div>
+  </div>
+
+  <div class="flashcard-grid" id="card-grid">
+    <div class="flashcard" data-cat="daily"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">die Familie</div><div class="fc-en">Family</div><div class="fc-ar">العائلة</div><span class="fc-tag">Daily life</span></div>
+    <div class="flashcard" data-cat="daily"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">das Haus</div><div class="fc-en">House / Home</div><div class="fc-ar">البيت</div><span class="fc-tag">Daily life</span></div>
+    <div class="flashcard" data-cat="daily"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">die Schule</div><div class="fc-en">School</div><div class="fc-ar">المدرسة</div><span class="fc-tag">Daily life</span></div>
+    <div class="flashcard" data-cat="daily"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">das Wasser</div><div class="fc-en">Water</div><div class="fc-ar">الماء</div><span class="fc-tag">Daily life</span></div>
+    <div class="flashcard" data-cat="work"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">die Arbeit</div><div class="fc-en">Work / Job</div><div class="fc-ar">العمل</div><span class="fc-tag">Work</span></div>
+    <div class="flashcard" data-cat="work"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">das Büro</div><div class="fc-en">Office</div><div class="fc-ar">المكتب</div><span class="fc-tag">Work</span></div>
+    <div class="flashcard" data-cat="work"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">der Kollege</div><div class="fc-en">Colleague</div><div class="fc-ar">الزميل</div><span class="fc-tag">Work</span></div>
+    <div class="flashcard" data-cat="travel"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">der Bahnhof</div><div class="fc-en">Train station</div><div class="fc-ar">محطة القطار</div><span class="fc-tag">Travel</span></div>
+    <div class="flashcard" data-cat="travel"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">das Flugzeug</div><div class="fc-en">Airplane</div><div class="fc-ar">الطائرة</div><span class="fc-tag">Travel</span></div>
+    <div class="flashcard" data-cat="travel"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">die Reise</div><div class="fc-en">Journey / Trip</div><div class="fc-ar">الرحلة</div><span class="fc-tag">Travel</span></div>
+    <div class="flashcard" data-cat="food"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">das Brot</div><div class="fc-en">Bread</div><div class="fc-ar">الخبز</div><span class="fc-tag">Food</span></div>
+    <div class="flashcard" data-cat="food"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">das Fleisch</div><div class="fc-en">Meat</div><div class="fc-ar">اللحم</div><span class="fc-tag">Food</span></div>
+    <div class="flashcard" data-cat="food"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">der Käse</div><div class="fc-en">Cheese</div><div class="fc-ar">الجبن</div><span class="fc-tag">Food</span></div>
+    <div class="flashcard" data-cat="tech"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">der Computer</div><div class="fc-en">Computer</div><div class="fc-ar">الحاسوب</div><span class="fc-tag">Technology</span></div>
+    <div class="flashcard" data-cat="tech"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">die Daten</div><div class="fc-en">Data</div><div class="fc-ar">البيانات</div><span class="fc-tag">Technology</span></div>
+    <div class="flashcard" data-cat="tech"><button class="fc-fav" onclick="toggleFav(event,this)">★</button><div class="fc-de">das Internet</div><div class="fc-en">Internet</div><div class="fc-ar">الإنترنت</div><span class="fc-tag">Technology</span></div>
+  </div>
+</div>
+
+<footer>German Learning Platform &nbsp;·&nbsp; 2026</footer>
+<script src="../js/main.js"></script>
+<script>
+function filterCat(cat, el) {
+  document.querySelectorAll('.cat-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+  document.querySelectorAll('.flashcard').forEach(c => {
+    c.style.display = (cat === 'all' || c.dataset.cat === cat) ? '' : 'none';
+  });
+}
+function toggleFav(e, btn) {
+  e.stopPropagation();
+  btn.classList.toggle('active');
+}
+</script>
+</body>
+</html>

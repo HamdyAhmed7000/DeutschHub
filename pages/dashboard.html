@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard — German Learning Platform</title>
+<link rel="stylesheet" href="../css/style.css">
+<style>
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fill,minmax(150px,1fr)); gap: 12px; margin-bottom: 1.5rem; }
+  .stat-card { background: var(--bg-secondary); border-radius: var(--radius-md); padding: 1rem; }
+  .stat-label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .stat-value { font-size: 26px; font-weight: 600; }
+  .stat-sub   { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+
+  .progress-bar-wrap { background: var(--bg-secondary); border-radius: 6px; height: 6px; margin-top: 6px; overflow: hidden; }
+  .progress-bar      { height: 100%; border-radius: 6px; background: var(--teal-mid); }
+
+  .leaderboard-row { display: flex; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 0.5px solid var(--border-light); }
+  .leaderboard-row:last-child { border-bottom: none; }
+  .lb-rank  { width: 24px; font-size: 12px; font-weight: 500; color: var(--text-tertiary); text-align: center; flex-shrink: 0; }
+  .lb-name  { flex: 1; font-size: 13px; font-weight: 500; }
+  .lb-pts   { font-size: 12px; color: var(--text-secondary); }
+  .lb-badge { font-size: 14px; }
+
+  .activity-item { display: flex; align-items: center; gap: 10px; padding: 8px 0; border-bottom: 0.5px solid var(--border-light); }
+  .activity-item:last-child { border-bottom: none; }
+  .activity-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+  .activity-text { flex: 1; font-size: 13px; }
+  .activity-time { font-size: 11px; color: var(--text-tertiary); }
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="../index.html" class="nav-brand"><span class="flag">🇩🇪</span> Deutsch Lernen</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="grammar.html">Grammar</a></li>
+    <li><a href="vocabulary.html">Vocabulary</a></li>
+    <li><a href="quizzes.html">Quizzes</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="sitemap.html">Sitemap</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Dashboard</h1>
+    <p>Welcome back! Here's your learning progress.</p>
+  </div>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-label">Total points</div>
+      <div class="stat-value" style="color:var(--purple-dark);">1,240</div>
+      <div class="stat-sub">+80 this week</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Topics done</div>
+      <div class="stat-value" style="color:var(--teal-dark);">7</div>
+      <div class="stat-sub">of 24 total</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Quiz streak</div>
+      <div class="stat-value" style="color:var(--coral-dark);">5</div>
+      <div class="stat-sub">days in a row</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-label">Accuracy</div>
+      <div class="stat-value" style="color:var(--amber-dark);">74%</div>
+      <div class="stat-sub">last 30 quizzes</div>
+    </div>
+  </div>
+
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.25rem;flex-wrap:wrap;">
+
+    <div class="card">
+      <div class="section-label">Topic progress</div>
+      <div style="display:flex;flex-direction:column;gap:14px;margin-top:0.5rem;">
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Nouns</span><span style="color:var(--text-tertiary);">100%</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:100%"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Verbs</span><span style="color:var(--text-tertiary);">60%</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:60%;background:var(--amber-mid)"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Cases</span><span style="color:var(--text-tertiary);">40%</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:40%;background:var(--coral-mid)"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Adjectives</span><span style="color:var(--text-tertiary);">25%</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:25%;background:var(--purple-mid)"></div></div>
+        </div>
+        <div>
+          <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:4px;"><span>Pronouns</span><span style="color:var(--text-tertiary);">0%</span></div>
+          <div class="progress-bar-wrap"><div class="progress-bar" style="width:0%"></div></div>
+        </div>
+      </div>
+      <div style="margin-top:1.25rem;">
+        <a href="quizzes.html" class="btn btn-primary" style="width:100%;justify-content:center;">Resume last exercise →</a>
+      </div>
+    </div>
+
+    <div style="display:flex;flex-direction:column;gap:1.25rem;">
+      <div class="card">
+        <div class="section-label">Leaderboard</div>
+        <div class="leaderboard-row"><span class="lb-rank">🥇</span><span class="lb-name">Sara K.</span><span class="lb-pts">2,310 pts</span></div>
+        <div class="leaderboard-row"><span class="lb-rank">🥈</span><span class="lb-name">Ahmed M.</span><span class="lb-pts">1,890 pts</span></div>
+        <div class="leaderboard-row"><span class="lb-rank">🥉</span><span class="lb-name">Laila T.</span><span class="lb-pts">1,540 pts</span></div>
+        <div class="leaderboard-row"><span class="lb-rank" style="color:var(--purple-mid);font-weight:600;">4</span><span class="lb-name">You</span><span class="lb-pts">1,240 pts</span></div>
+        <div class="leaderboard-row"><span class="lb-rank">5</span><span class="lb-name">Omar R.</span><span class="lb-pts">980 pts</span></div>
+      </div>
+
+      <div class="card">
+        <div class="section-label">Recent activity</div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:var(--teal-mid);"></div>
+          <div class="activity-text">Completed: Dative case quiz</div>
+          <div class="activity-time">2h ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:var(--amber-mid);"></div>
+          <div class="activity-text">Studied: Modal verbs theory</div>
+          <div class="activity-time">Yesterday</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:var(--coral-mid);"></div>
+          <div class="activity-text">Quiz: Articles — 8/10 correct</div>
+          <div class="activity-time">2 days ago</div>
+        </div>
+        <div class="activity-item">
+          <div class="activity-dot" style="background:var(--purple-mid);"></div>
+          <div class="activity-text">Unlocked: Adjectives section</div>
+          <div class="activity-time">3 days ago</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>German Learning Platform &nbsp;·&nbsp; 2026</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

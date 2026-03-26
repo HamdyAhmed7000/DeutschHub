@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sitemap — German Learning Platform</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="../index.html" class="nav-brand"><span class="flag">🇩🇪</span> Deutsch Lernen</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="grammar.html">Grammar</a></li>
+    <li><a href="vocabulary.html">Vocabulary</a></li>
+    <li><a href="quizzes.html">Quizzes</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="sitemap.html">Sitemap</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Platform Sitemap</h1>
+    <p>Full structure of the German Learning Platform — learner pages, admin CMS, and database schema.</p>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <div class="tab" data-tab="learner" onclick="switchTab('learner')">Learner Platform</div>
+      <div class="tab" data-tab="admin"   onclick="switchTab('admin')">Admin CMS</div>
+      <div class="tab" data-tab="database" onclick="switchTab('database')">Database Schema</div>
+    </div>
+
+    <!-- LEARNER -->
+    <div id="panel-learner" class="panel">
+      <div class="section-label">Entry point</div>
+      <div class="level" style="margin-bottom:1.25rem;">
+        <div class="node n-purple node-hero">
+          <div class="node-title">Home / Landing Page</div>
+          <div class="node-sub">Welcome in EN + AR · Login / Signup · Daily challenge</div>
+          <span class="badge badge-purple">Public</span>
+        </div>
+        <div class="node" style="display:flex;flex-direction:column;gap:6px;padding:10px 14px;min-width:160px;">
+          <div class="section-label" style="margin-bottom:4px;">Navigation bar</div>
+          <div class="tree-child">Home</div>
+          <div class="tree-child">Grammar Topics ▾</div>
+          <div class="tree-child">Vocabulary</div>
+          <div class="tree-child">Quizzes</div>
+          <div class="tree-child">Dashboard</div>
+          <div class="tree-child">Settings</div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+      <div class="section-label" style="margin-top:1rem;">Main sections</div>
+      <div class="level" style="margin-bottom:1.25rem;align-items:flex-start;">
+
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="node n-teal node-hero">
+            <div class="node-title">User Dashboard</div>
+            <div class="node-sub">Progress · Points · Leaderboard</div>
+            <span class="badge badge-teal">Private</span>
+          </div>
+          <div class="tree-children" style="padding-left:12px;margin-left:10px;">
+            <div class="tree-child">Progress overview (timeline chart)</div>
+            <div class="tree-child">Recent activities</div>
+            <div class="tree-child">Leaderboard (top learners)</div>
+            <div class="tree-child">Quick access (resume last exercise)</div>
+          </div>
+        </div>
+
+        <div style="display:flex;flex-direction:column;gap:6px;min-width:200px;">
+          <div class="node n-amber node-hero">
+            <div class="node-title">Grammar Topics</div>
+            <div class="node-sub">Theory + exercises per topic</div>
+            <span class="badge badge-amber">Dropdown</span>
+          </div>
+          <div class="tree-row">
+            <div class="tree-branch">
+              <div class="tree-parent n-amber" style="color:var(--amber-dark);">Nouns</div>
+              <div class="tree-children">
+                <div class="tree-child">Articles (der, die, das)</div>
+                <div class="tree-child">Plurals</div>
+                <div class="tree-child">Gender rules</div>
+                <div class="tree-child placeholder">+ Future topics</div>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-parent n-amber" style="color:var(--amber-dark);">Verbs</div>
+              <div class="tree-children">
+                <div class="tree-child">Regular verbs</div>
+                <div class="tree-child">Irregular verbs</div>
+                <div class="tree-child">Modal verbs</div>
+                <div class="tree-child">Separable verbs</div>
+                <div class="tree-child">Reflexive verbs</div>
+                <div class="tree-child placeholder">+ Future topics</div>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-parent n-amber" style="color:var(--amber-dark);">Adjectives</div>
+              <div class="tree-children">
+                <div class="tree-child">Adjective endings</div>
+                <div class="tree-child">Comparative / Superlative</div>
+                <div class="tree-child placeholder">+ Future topics</div>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-parent n-amber" style="color:var(--amber-dark);">Cases</div>
+              <div class="tree-children">
+                <div class="tree-child">Nominative</div>
+                <div class="tree-child">Accusative</div>
+                <div class="tree-child">Dative</div>
+                <div class="tree-child">Genitive</div>
+                <div class="tree-child placeholder">+ Future topics</div>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-parent n-amber" style="color:var(--amber-dark);">Pronouns</div>
+              <div class="tree-children">
+                <div class="tree-child">Personal pronouns</div>
+                <div class="tree-child">Possessive pronouns</div>
+                <div class="tree-child">Demonstrative pronouns</div>
+                <div class="tree-child placeholder">+ Future topics</div>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-parent n-amber" style="color:var(--amber-dark);">Prepositions</div>
+              <div class="tree-children">
+                <div class="tree-child">Accusative prepositions</div>
+                <div class="tree-child">Dative prepositions</div>
+                <div class="tree-child">Two-way prepositions</div>
+                <div class="tree-child placeholder">+ Future topics</div>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-parent n-amber" style="color:var(--amber-dark);">Sentence structure</div>
+              <div class="tree-children">
+                <div class="tree-child">Main clauses</div>
+                <div class="tree-child">Subordinate clauses</div>
+                <div class="tree-child">Word order</div>
+                <div class="tree-child placeholder">+ Future topics</div>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-parent n-amber" style="color:var(--amber-dark);">Conjunctions</div>
+              <div class="tree-children">
+                <div class="tree-child">Coordinating</div>
+                <div class="tree-child">Subordinating</div>
+                <div class="tree-child placeholder">+ Future topics</div>
+              </div>
+            </div>
+            <div class="tree-branch">
+              <div class="tree-parent n-pink" style="color:var(--pink-dark);">Cultural topics</div>
+              <div class="tree-children">
+                <div class="tree-child placeholder">El amsaaal elshabya</div>
+                <div class="tree-child placeholder">+ Future topics</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="level">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="node n-coral node-hero">
+            <div class="node-title">Quizzes &amp; Exercises</div>
+            <div class="node-sub">Points · Bonuses · Hints</div>
+            <span class="badge badge-coral">Interactive</span>
+          </div>
+          <div class="tree-children" style="padding-left:12px;margin-left:10px;">
+            <div class="tree-child">Multiple choice (with images)</div>
+            <div class="tree-child">Drag &amp; drop grammar</div>
+            <div class="tree-child">Fill-in-the-blank</div>
+            <div class="tree-child">Matching (word ↔ translation)</div>
+            <div class="tree-child">Timeline bonuses (speed score)</div>
+            <div class="tree-child">Hints in English / Arabic</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="node n-blue node-hero">
+            <div class="node-title">Vocabulary</div>
+            <div class="node-sub">Flashcards · EN/AR → DE</div>
+            <span class="badge badge-blue">Flashcards</span>
+          </div>
+          <div class="tree-children" style="padding-left:12px;margin-left:10px;">
+            <div class="tree-child">Daily life</div>
+            <div class="tree-child">Work</div>
+            <div class="tree-child">Travel</div>
+            <div class="tree-child">Food</div>
+            <div class="tree-child">Technology</div>
+            <div class="tree-child">Favorites &amp; Practice Later</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="node n-green node-hero">
+            <div class="node-title">Settings &amp; Profile</div>
+            <div class="node-sub">Language · Theme · Privacy</div>
+            <span class="badge badge-green">Account</span>
+          </div>
+          <div class="tree-children" style="padding-left:12px;margin-left:10px;">
+            <div class="tree-child">Language (EN / AR)</div>
+            <div class="tree-child">Update profile / password</div>
+            <div class="tree-child">Privacy settings</div>
+            <div class="tree-child">Dark / Light mode</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ADMIN -->
+    <div id="panel-admin" class="panel">
+      <div class="section-label">User roles</div>
+      <div class="level" style="margin-bottom:1.5rem;">
+        <div class="role-card" style="border-color:var(--purple-mid);background:var(--purple-light);">
+          <div class="role-title" style="color:var(--purple-dark);">Super Admin</div>
+          <ul class="role-perms">
+            <li><span class="perm-dot perm-yes"></span><span>Full platform control</span></li>
+            <li><span class="perm-dot perm-yes"></span><span>Manage data entry users</span></li>
+            <li><span class="perm-dot perm-yes"></span><span>Delete any question</span></li>
+            <li><span class="perm-dot perm-yes"></span><span>Access analytics &amp; logs</span></li>
+            <li><span class="perm-dot perm-yes"></span><span>Approve questions</span></li>
+          </ul>
+        </div>
+        <div class="role-card" style="border-color:var(--teal-mid);background:var(--teal-light);">
+          <div class="role-title" style="color:var(--teal-dark);">Data Entry User</div>
+          <ul class="role-perms">
+            <li><span class="perm-dot perm-yes"></span><span>Add new questions</span></li>
+            <li><span class="perm-dot perm-yes"></span><span>Edit own questions</span></li>
+            <li><span class="perm-dot perm-yes"></span><span>Save drafts</span></li>
+            <li><span class="perm-dot perm-yes"></span><span>View questions table</span></li>
+            <li><span class="perm-dot perm-no"></span><span style="opacity:0.6;">Delete system data</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="divider"></div>
+      <div class="section-label" style="margin-top:1rem;">Admin panel navigation</div>
+      <div class="level" style="margin-bottom:1.5rem;">
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="node n-purple node-hero"><div class="node-title">Question Management</div><div class="node-sub">Core CMS module</div></div>
+          <div class="tree-children" style="padding-left:12px;margin-left:10px;">
+            <div class="tree-child">Add new question (form)</div>
+            <div class="tree-child">View all questions (table)</div>
+            <div class="tree-child">Edit question</div>
+            <div class="tree-child">Delete question (admin only)</div>
+            <div class="tree-child">Draft mode</div>
+            <div class="tree-child">Approval workflow</div>
+            <div class="tree-child">Bulk upload (Excel)</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="node n-teal node-hero"><div class="node-title">User Management</div><div class="node-sub">Roles &amp; access control</div></div>
+          <div class="tree-children" style="padding-left:12px;margin-left:10px;">
+            <div class="tree-child">Add user</div>
+            <div class="tree-child">Assign role</div>
+            <div class="tree-child">View users list</div>
+          </div>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:6px;">
+          <div class="node n-amber node-hero"><div class="node-title">Reports &amp; Logs</div><div class="node-sub">Analytics &amp; history</div></div>
+          <div class="tree-children" style="padding-left:12px;margin-left:10px;">
+            <div class="tree-child">Question history</div>
+            <div class="tree-child">Activity logs</div>
+            <div class="tree-child">Performance stats</div>
+          </div>
+        </div>
+      </div>
+      <div class="section-label">Submission workflow</div>
+      <div class="workflow">
+        <div class="wf-step"><span class="wf-num">1</span>Login</div><div class="wf-arrow">→</div>
+        <div class="wf-step"><span class="wf-num">2</span>Fill form</div><div class="wf-arrow">→</div>
+        <div class="wf-step"><span class="wf-num">3</span>Submit / Save draft</div><div class="wf-arrow">→</div>
+        <div class="wf-step n-amber" style="color:var(--amber-dark);"><span class="wf-num">4</span>Admin reviews</div><div class="wf-arrow">→</div>
+        <div class="wf-step n-teal" style="color:var(--teal-dark);"><span class="wf-num">5</span>Approved → Live</div><div class="wf-arrow">→</div>
+        <div class="wf-step n-purple" style="color:var(--purple-dark);"><span class="wf-num">6</span>Appears in DB table</div>
+      </div>
+    </div>
+
+    <!-- DATABASE -->
+    <div id="panel-database" class="panel">
+      <div class="section-label">Core tables</div>
+      <div class="level" style="align-items:flex-start;gap:1.5rem;flex-wrap:wrap;">
+        <div>
+          <div class="section-label">questions</div>
+          <div class="db-table">
+            <div class="db-table-header"><span class="db-col">Field</span><span class="db-col-type">Type</span><span class="db-col">Description</span></div>
+            <div class="db-row"><span class="db-col db-pk">id</span><span class="db-col-type">INT PK</span><span class="db-col">Unique question ID</span></div>
+            <div class="db-row"><span class="db-col">question_text</span><span class="db-col-type">TEXT</span><span class="db-col">The question body</span></div>
+            <div class="db-row"><span class="db-col">question_type</span><span class="db-col-type">VARCHAR</span><span class="db-col">MCQ / Drag / Fill / Match</span></div>
+            <div class="db-row"><span class="db-col">category</span><span class="db-col-type">VARCHAR</span><span class="db-col">Grammar topic</span></div>
+            <div class="db-row"><span class="db-col">subcategory</span><span class="db-col-type">VARCHAR</span><span class="db-col">Subtopic</span></div>
+            <div class="db-row"><span class="db-col">difficulty</span><span class="db-col-type">VARCHAR</span><span class="db-col">Easy / Medium / Hard</span></div>
+            <div class="db-row"><span class="db-col">option_a – option_d</span><span class="db-col-type">TEXT</span><span class="db-col">Answer options</span></div>
+            <div class="db-row"><span class="db-col">correct_answer</span><span class="db-col-type">VARCHAR</span><span class="db-col">A / B / C / D</span></div>
+            <div class="db-row"><span class="db-col">explanation_en</span><span class="db-col-type">TEXT</span><span class="db-col">English explanation</span></div>
+            <div class="db-row"><span class="db-col">explanation_ar</span><span class="db-col-type">TEXT</span><span class="db-col">Arabic explanation</span></div>
+            <div class="db-row"><span class="db-col">media_url</span><span class="db-col-type">TEXT</span><span class="db-col">Image / asset URL</span></div>
+            <div class="db-row"><span class="db-col db-fk">created_by</span><span class="db-col-type">INT FK</span><span class="db-col">→ users.id</span></div>
+            <div class="db-row"><span class="db-col">status</span><span class="db-col-type">VARCHAR</span><span class="db-col">draft / pending / live</span></div>
+            <div class="db-row"><span class="db-col">created_at</span><span class="db-col-type">TIMESTAMP</span><span class="db-col">Auto timestamp</span></div>
+            <div class="db-row"><span class="db-col">updated_at</span><span class="db-col-type">TIMESTAMP</span><span class="db-col">Last update</span></div>
+          </div>
+        </div>
+        <div>
+          <div class="section-label">users</div>
+          <div class="db-table">
+            <div class="db-table-header"><span class="db-col">Field</span><span class="db-col-type">Type</span><span class="db-col">Description</span></div>
+            <div class="db-row"><span class="db-col db-pk">id</span><span class="db-col-type">INT PK</span><span class="db-col">User ID</span></div>
+            <div class="db-row"><span class="db-col">name</span><span class="db-col-type">VARCHAR</span><span class="db-col">Full name</span></div>
+            <div class="db-row"><span class="db-col">email</span><span class="db-col-type">VARCHAR</span><span class="db-col">Login email (unique)</span></div>
+            <div class="db-row"><span class="db-col">password</span><span class="db-col-type">HASH</span><span class="db-col">Bcrypt hashed</span></div>
+            <div class="db-row"><span class="db-col">role</span><span class="db-col-type">VARCHAR</span><span class="db-col">admin / data_entry</span></div>
+            <div class="db-row"><span class="db-col">created_at</span><span class="db-col-type">TIMESTAMP</span><span class="db-col">Account creation</span></div>
+          </div>
+          <div class="section-label" style="margin-top:1.25rem;">learner_progress</div>
+          <div class="db-table">
+            <div class="db-table-header"><span class="db-col">Field</span><span class="db-col-type">Type</span><span class="db-col">Description</span></div>
+            <div class="db-row"><span class="db-col db-pk">id</span><span class="db-col-type">INT PK</span><span class="db-col">Record ID</span></div>
+            <div class="db-row"><span class="db-col db-fk">user_id</span><span class="db-col-type">INT FK</span><span class="db-col">→ users.id</span></div>
+            <div class="db-row"><span class="db-col db-fk">question_id</span><span class="db-col-type">INT FK</span><span class="db-col">→ questions.id</span></div>
+            <div class="db-row"><span class="db-col">is_correct</span><span class="db-col-type">BOOLEAN</span><span class="db-col">Correct answer?</span></div>
+            <div class="db-row"><span class="db-col">points_earned</span><span class="db-col-type">INT</span><span class="db-col">Points from attempt</span></div>
+            <div class="db-row"><span class="db-col">attempted_at</span><span class="db-col-type">TIMESTAMP</span><span class="db-col">When attempted</span></div>
+          </div>
+        </div>
+      </div>
+      <div style="margin-top:1rem;display:flex;gap:16px;font-size:11px;color:var(--text-tertiary);flex-wrap:wrap;">
+        <span>🟡 Primary key &nbsp; 🔵 Foreign key &nbsp; <em>status column supports approval workflow</em></span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<footer>German Learning Platform &nbsp;·&nbsp; 2026</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin — German Learning Platform</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="../index.html" class="nav-brand"><span class="flag">🇩🇪</span> Deutsch Lernen</a>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="grammar.html">Grammar</a></li>
+    <li><a href="vocabulary.html">Vocabulary</a></li>
+    <li><a href="quizzes.html">Quizzes</a></li>
+    <li><a href="dashboard.html">Dashboard</a></li>
+    <li><a href="sitemap.html">Sitemap</a></li>
+    <li><a href="admin.html">Admin</a></li>
+  </ul>
+</nav>
+
+<div class="page-wrap">
+  <div class="page-header">
+    <h1>Admin Panel</h1>
+    <p>Question Management System — add, review and manage questions.</p>
+  </div>
+
+  <div class="card">
+    <div class="tabs">
+      <div class="tab" data-tab="add"  onclick="switchTab('add')">Add Question</div>
+      <div class="tab" data-tab="view" onclick="switchTab('view')">All Questions</div>
+      <div class="tab" data-tab="users" onclick="switchTab('users')">Users</div>
+    </div>
+
+    <!-- ADD QUESTION -->
+    <div id="panel-add" class="panel">
+      <form onsubmit="handleQuestionSubmit(event)">
+        <div class="form-grid">
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Question text (supports DE / EN / AR)</label>
+            <textarea class="form-textarea" placeholder="e.g. Was ist der Artikel von 'Buch'?" rows="3"></textarea>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Question type</label>
+            <select class="form-select">
+              <option>Multiple choice</option>
+              <option>Drag &amp; drop</option>
+              <option>Fill in the blank</option>
+              <option>Matching</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Difficulty</label>
+            <select class="form-select">
+              <option>Easy</option>
+              <option>Medium</option>
+              <option>Hard</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Grammar category</label>
+            <select class="form-select" id="category">
+              <option value="">— select category —</option>
+              <option>Nouns</option>
+              <option>Verbs</option>
+              <option>Adjectives</option>
+              <option>Pronouns</option>
+              <option>Prepositions</option>
+              <option>Cases</option>
+              <option>Sentence Structure</option>
+              <option>Conjunctions &amp; Connectors</option>
+              <option>Cultural Topics</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Subtopic</label>
+            <select class="form-select" id="subcategory" disabled>
+              <option value="">— select category first —</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Option A</label>
+            <input type="text" class="form-input" placeholder="Answer A">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Option B</label>
+            <input type="text" class="form-input" placeholder="Answer B">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Option C</label>
+            <input type="text" class="form-input" placeholder="Answer C">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Option D</label>
+            <input type="text" class="form-input" placeholder="Answer D">
+          </div>
+
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Correct answer</label>
+            <select class="form-select" style="max-width:200px;">
+              <option>A</option><option>B</option><option>C</option><option>D</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Explanation (English)</label>
+            <textarea class="form-textarea" placeholder="Why is this the correct answer?" rows="2"></textarea>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Explanation (Arabic)</label>
+            <textarea class="form-textarea" placeholder="لماذا هذه هي الإجابة الصحيحة؟" rows="2" dir="rtl"></textarea>
+          </div>
+
+          <div class="form-group" style="grid-column:1/-1;">
+            <label class="form-label">Optional media (image URL)</label>
+            <input type="text" class="form-input" placeholder="https://...">
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;margin-top:0.5rem;flex-wrap:wrap;">
+          <button type="submit" class="btn btn-primary">Save &amp; Submit</button>
+          <button type="button" class="btn">Save as Draft</button>
+        </div>
+
+        <div style="margin-top:1rem;padding:10px 14px;background:var(--bg-secondary);border-radius:var(--radius-md);font-size:11px;color:var(--text-tertiary);">
+          Auto-generated on submit: Question ID · Created by (user) · Created at (timestamp)
+        </div>
+      </form>
+    </div>
+
+    <!-- ALL QUESTIONS -->
+    <div id="panel-view" class="panel">
+      <div style="display:flex;gap:10px;margin-bottom:1rem;flex-wrap:wrap;">
+        <input type="text" id="q-search" class="form-input" placeholder="Search questions..." style="flex:1;min-width:180px;">
+        <select id="q-filter-cat" class="form-select" style="max-width:180px;">
+          <option value="">All categories</option>
+          <option>Nouns</option><option>Verbs</option><option>Adjectives</option>
+          <option>Pronouns</option><option>Cases</option><option>Prepositions</option>
+        </select>
+      </div>
+      <div style="overflow-x:auto;">
+        <table class="q-table">
+          <thead>
+            <tr><th>ID</th><th>Question</th><th>Category</th><th>Difficulty</th><th>Status</th><th>Created by</th><th>Date</th></tr>
+          </thead>
+          <tbody>
+            <tr data-category="Nouns"><td>001</td><td>Was ist der Artikel von "Buch"?</td><td>Nouns</td><td><span class="pill pill-easy">Easy</span></td><td><span class="pill pill-live">Live</span></td><td>Ahmed</td><td>2026-03-20</td></tr>
+            <tr data-category="Cases"><td>002</td><td>Welche ist die Dativform von "der Mann"?</td><td>Cases</td><td><span class="pill pill-medium">Medium</span></td><td><span class="pill pill-live">Live</span></td><td>Sara</td><td>2026-03-21</td></tr>
+            <tr data-category="Verbs"><td>003</td><td>Choose the correct modal verb: Ich ___ lernen.</td><td>Verbs</td><td><span class="pill pill-easy">Easy</span></td><td><span class="pill pill-pending">Pending</span></td><td>Ahmed</td><td>2026-03-22</td></tr>
+            <tr data-category="Adjectives"><td>004</td><td>Adjective ending after "der" in nominative?</td><td>Adjectives</td><td><span class="pill pill-hard">Hard</span></td><td><span class="pill pill-draft">Draft</span></td><td>Laila</td><td>2026-03-25</td></tr>
+            <tr data-category="Nouns"><td>005</td><td>What is the plural of "das Kind"?</td><td>Nouns</td><td><span class="pill pill-medium">Medium</span></td><td><span class="pill pill-live">Live</span></td><td>Sara</td><td>2026-03-26</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- USERS -->
+    <div id="panel-users" class="panel">
+      <div style="overflow-x:auto;">
+        <table class="q-table">
+          <thead>
+            <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Created</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>1</td><td>Ahmed M.</td><td>ahmed@platform.de</td><td><span class="pill" style="background:var(--purple-light);color:var(--purple-dark);">Admin</span></td><td>2026-01-01</td></tr>
+            <tr><td>2</td><td>Sara K.</td><td>sara@platform.de</td><td><span class="pill" style="background:var(--teal-light);color:var(--teal-dark);">Data entry</span></td><td>2026-01-15</td></tr>
+            <tr><td>3</td><td>Laila T.</td><td>laila@platform.de</td><td><span class="pill" style="background:var(--teal-light);color:var(--teal-dark);">Data entry</span></td><td>2026-02-03</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="margin-top:1rem;">
+        <button class="btn btn-primary">+ Add new user</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>German Learning Platform &nbsp;·&nbsp; 2026</footer>
+<script src="../js/main.js"></script>
+</body>
+</html>
